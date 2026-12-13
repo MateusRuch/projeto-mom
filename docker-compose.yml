@@ -1,0 +1,13 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-mom
+    ports:
+      - "5672:5672"     # protocolo AMQP (produtores e consumidores conectam aqui)
+      - "15672:15672"   # interface web de gerenciamento (guest / guest)
+    volumes:
+      - rabbitmq_dados:/var/lib/rabbitmq   # mensagens persistem entre reinicios
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_dados:
