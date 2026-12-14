@@ -6,7 +6,7 @@ Uso (na raiz do projeto):
 
 Saida: entrega/resumo.pdf
 Imagens usadas: logs/broker.png e logs/terminal_interrupcao.png
-(depentes da execucao de demo.cmd + docs/ferramentas/captura_*.py|ps1)
+(depentes das capturas: docker compose + docs/ferramentas/captura_*.py|ps1)
 """
 
 from pathlib import Path
