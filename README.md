@@ -47,13 +47,6 @@ Mais detalhes em `docs/resumo-pdf.md`.
 
 Pré-requisitos: **Docker Desktop** e **Python 3.10+**.
 
-**Modo rápido (recomendado na apresentação):** duplo clique em **`demo.cmd`** — ele sobe o
-Docker/broker se necessário, prepara o ambiente Python e abre automaticamente as janelas
-dos dois agentes e do produtor. Para encerrar o broker ao final: **`parar.cmd`**.
-Os agentes devem ser fechados sempre com **Ctrl+C** (não pelo X da janela).
-
-Execução manual:
-
 ```powershell
 # 1) Subir o broker (UI em http://localhost:15672 — login guest/guest)
 docker compose up -d
@@ -70,9 +63,12 @@ python -m venv .venv
 .venv\Scripts\python producer.py 10 1
 ```
 
+> Feche os agentes sempre com **Ctrl+C** (nunca pelo X da janela) — assim os chamados
+> ainda em atendimento voltam para a fila.
+
 ## 5. Roteiro da demonstração (~10 min)
 
-1. **Broker**: `demo.cmd` (ou `docker compose up -d`) e abrir `http://localhost:15672` — mostrar a fila
+1. **Broker**: `docker compose up -d` e abrir `http://localhost:15672` — mostrar a fila
    `fila_chamados` vazia e 0 consumidores.
 2. **Consumidores**: iniciar 2 terminais (AGENTE-1 e AGENTE-2) — a UI passa a mostrar
    2 consumidores conectados.
@@ -90,8 +86,6 @@ Logs completos de uma execução real (incluindo a interrupção): [`docs/logs-d
 
 ```
 ├── docker-compose.yml   # RabbitMQ c/ UI de gerenciamento (5672 AMQP / 15672 UI)
-├── demo.cmd             # modo rápido: sobe o ambiente e abre as janelas da demo
-├── parar.cmd            # encerra o broker
 ├── requirements.txt     # pika
 ├── producer.py          # produtor de chamados
 ├── consumer.py          # agente de suporte (mesmo script, N instâncias)
