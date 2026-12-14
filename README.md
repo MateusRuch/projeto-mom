@@ -63,24 +63,7 @@ python -m venv .venv
 .venv\Scripts\python producer.py 10 1
 ```
 
-> Feche os agentes sempre com **Ctrl+C** (nunca pelo X da janela) — assim os chamados
-> ainda em atendimento voltam para a fila.
-
-## 5. Roteiro da demonstração (~10 min)
-
-1. **Broker**: `docker compose up -d` e abrir `http://localhost:15672` — mostrar a fila
-   `fila_chamados` vazia e 0 consumidores.
-2. **Consumidores**: iniciar 2 terminais (AGENTE-1 e AGENTE-2) — a UI passa a mostrar
-   2 consumidores conectados.
-3. **Produtor**: `producer.py 15 0.5` — os logs mostram a **distribuição alternada**:
-   cada chamado aparece em **apenas um** dos terminais.
-4. **Interrupção** (requisito da prova): dar **Ctrl+C no AGENTE-1 no meio de um atendimento**.
-   O chamado em processamento **volta para a fila** e o **AGENTE-2 o recebe** — nenhum
-   chamado é perdido. Na UI, o número de consumidores cai de 2 para 1 e a mensagem
-   sai de *Unacked* para *Ready* e é reprocessada.
-5. **Recuperação**: reiniciar o AGENTE-1 — volta a consumir normalmente.
-
-## 6. Estrutura do projeto
+## 5. Estrutura do projeto
 
 ```
 ├── docker-compose.yml   # RabbitMQ c/ UI de gerenciamento (5672 AMQP / 15672 UI)
