@@ -41,7 +41,7 @@ A fila equilibra a carga entre N agentes idênticos, absorve picos de abertura d
 (mensagens ficam enfileiradas até alguém disponível) e, com ACK manual, **garante** que a
 queda de um agente não perde trabalho. Com *Publish/Subscribe*, todos os assinantes
 receberiam **todos** os chamados — cada atendimento seria duplicado, o oposto do necessário.
-Mais detalhes em `docs/resumo-pdf.md`.
+Mais detalhes no `resumo.pdf` (arquivo de entrega).
 
 ## 4. Como executar
 
@@ -80,8 +80,6 @@ python -m venv .venv
    sai de *Unacked* para *Ready* e é reprocessada.
 5. **Recuperação**: reiniciar o AGENTE-1 — volta a consumir normalmente.
 
-Logs completos de uma execução real (incluindo a interrupção): [`docs/logs-demo.md`](docs/logs-demo.md).
-
 ## 6. Estrutura do projeto
 
 ```
@@ -89,8 +87,6 @@ Logs completos de uma execução real (incluindo a interrupção): [`docs/logs-d
 ├── requirements.txt     # pika
 ├── producer.py          # produtor de chamados
 ├── consumer.py          # agente de suporte (mesmo script, N instâncias)
-├── docs/
-│   ├── logs-demo.md     # logs reais de uma execução completa
-│   └── resumo-pdf.md    # conteúdo do PDF de entrega (2 páginas)
+├── resumo.pdf           # PDF de entrega (2 páginas)
 └── README.md
 ```
