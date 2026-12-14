@@ -8,7 +8,7 @@
 # Sistema de Chamados com Filas de Mensagens (RabbitMQ)
 
 **Disciplina:** Middleware / Sistemas Distribuídos — Trabalho MOM
-**Dupla:** [nome 1] e [nome 2]
+**Membros:** João Heli, Mateus Rocha e Ryan Almeida
 
 ## Breve descrição da solução
 
